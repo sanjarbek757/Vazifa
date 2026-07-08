@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bosh sahifa</h1>
+    <p>
+        <a href="{% url 'create_post' %}"><button>Post yaratish</button></a>
+    </p>
+    {% for post in posts %}
+
+        <p>
+            <a href="{% url 'post_detail' post.slug %}"> {{post.title}} </a>
+            <a href="{% url 'post_update' post.id %}"><button>Edit</button> </a>
+            <a href="{% url 'post_delete' post.id %}"><button>Delete</button> </a>
+        </p>
+        {% empty %}
+        <P>Post hali joylanmadi.</P>
+    {% endfor %}
+        
+</body>
+</html>
